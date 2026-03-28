@@ -45,6 +45,7 @@ def detect_category(llm, state):
 
     try:
         parsed = json.loads(response.content)
+        logger.info("🟡 detect_category received output: %s", parsed)
     except Exception as e:
         logger.error("❌ detect_category JSON parse failed: %s", e)
         parsed = {
